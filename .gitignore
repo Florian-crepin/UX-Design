@@ -4,3 +4,8 @@
 # Système / éditeur
 .DS_Store
 .vscode/
+
+# Tout sauf recreation/
+/*
+!/recreation/
+!/.gitignore
