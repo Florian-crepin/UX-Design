@@ -7,33 +7,33 @@
 const PRODUCTS = [
   /* ---------- Jeux experts ---------- */
   { id: "clank", name: "Clank!", cats: ["Jeux experts"], price: 65.00, stock: true,
-    img: "img/produits/clank.png", players: "2 à 4", age: "14+", duration: "30 à 60 min",
+    img: "img/produits/clank.png", video: "RSUE4Q8jW9k", players: "2 à 4", age: "14+", duration: "30 à 60 min",
     level: "Intermédiaire", tags: ["Deck-building", "Aventure", "Fantasy"],
     desc: "Explorez un donjon, volez des artefacts et remontez vers la surface avant que le bruit n'attire le dragon." },
 
   { id: "descent", name: "Descent : Légendes des Ténèbres", cats: ["Jeux experts"], price: 185.00, stock: true,
-    img: "img/produits/descent.png", players: "2 à 5", age: "14+", duration: "120 min",
+    img: "img/produits/descent.png", video: "qk_BXDKLU28", players: "2 à 5", age: "14+", duration: "120 min",
     level: "Confirmé", tags: ["Figurines", "Aventure", "Campagne"],
     desc: "Jeu d'aventure avec figurines : un Seigneur des Ténèbres contre une équipe de héros." },
 
   { id: "destinies", name: "Destinies", cats: ["Jeux experts"], price: 50.00, stock: true,
-    img: "img/produits/destinies.png", players: "1 à 3", age: "14+", duration: "120 à 150 min",
+    img: "img/produits/destinies.png", video: "EVG565BCmFE", players: "1 à 3", age: "14+", duration: "120 à 150 min",
     level: "Confirmé", tags: ["Application", "Narratif", "Aventure"],
     desc: "Une aventure narrative où chaque joueur accomplit la destinée de son personnage. L'application est indispensable." },
 
   /* ---------- Jeux familiaux ---------- */
   { id: "6-qui-prend", name: "6 qui prend !", cats: ["Jeux familiaux"], price: 15.00, stock: true,
-    img: "img/produits/6-qui-prend.png", players: "2 à 10", age: "8+", duration: "30 min",
+    img: "img/produits/6-qui-prend.png", video: "kEvS1t9bpEk", players: "2 à 10", age: "8+", duration: "30 min",
     level: "Débutant", tags: ["Cartes", "Ambiance", "Rapide"],
     desc: "Posez vos cartes sans prendre de rangée de 6 : celui qui en prend le moins de têtes de bœuf gagne." },
 
   { id: "archeos-society", name: "Archeos Society", cats: ["Jeux familiaux"], price: 47.00, stock: true,
-    img: "img/produits/archeos-society.jpg", players: "2 à 6", age: "12+", duration: "60 min",
+    img: "img/produits/archeos-society.jpg", video: "vTpvp1Pw2U4", players: "2 à 6", age: "12+", duration: "60 min",
     level: "Intermédiaire", tags: ["Exploration", "Cartes", "Archéologie"],
     desc: "Recrutez des explorateurs et montez des expéditions pour fouiller les sites archéologiques." },
 
   { id: "bang-des", name: "Bang! Le Jeu de Dés", cats: ["Jeux familiaux"], price: 18.00, stock: true,
-    img: "img/produits/bang-des.jpg", players: "3 à 8", age: "8+", duration: "15 min",
+    img: "img/produits/bang-des.jpg", video: "pZfe7FGo_Og", players: "3 à 8", age: "8+", duration: "15 min",
     level: "Débutant", tags: ["Dés", "Ambiance", "Rôles cachés"],
     desc: "La version dés du western Bang! : lancez les dés pour attaquer, soigner ou protéger votre shérif." },
 
@@ -71,17 +71,17 @@ const PRODUCTS = [
 
   /* ---------- Jeux enfants ---------- */
   { id: "catan-junior", name: "Catan Junior", cats: ["Jeux enfants"], price: 30.00, stock: true,
-    img: "img/produits/catan-junior.webp", players: "2 à 4", age: "6+", duration: "30 min",
+    img: "img/produits/catan-junior.webp", video: "5aPJZEWliiM", players: "2 à 4", age: "6+", duration: "30 min",
     level: "Débutant", tags: ["Stratégie", "Échange", "Initiation"],
     desc: "La version simplifiée de Catan pour les enfants : construisez vos forteresses et échangez vos ressources." },
 
   { id: "bazar-bizarre-junior", name: "Bazar Bizarre Junior", cats: ["Jeux enfants"], price: 17.00, stock: true,
-    img: "img/produits/bazar-bizarre-junior.jpg", players: "2 à 6", age: "3 à 6 ans", duration: "15 min",
+    img: "img/produits/bazar-bizarre-junior.jpg", video: "Z7MZCCQq_AY", players: "2 à 6", age: "3 à 6 ans", duration: "15 min",
     level: "Débutant", tags: ["Rapidité", "Observation"],
     desc: "Attrapez le bon petit personnage selon la couleur des objets montrés sur la carte." },
 
   { id: "camelot-jr", name: "Camelot Jr", cats: ["Jeux enfants"], price: 32.00, stock: true,
-    img: "img/produits/camelot-jr.jpg", players: "1", age: "4+", duration: "15 min",
+    img: "img/produits/camelot-jr.jpg", video: "L-AXPdn_Ny4", players: "1", age: "4+", duration: "15 min",
     level: "Débutant", tags: ["Logique", "Solo", "Défis"],
     desc: "48 défis de logique en bois : construisez un chemin pour que le chevalier rejoigne la princesse." },
 ];

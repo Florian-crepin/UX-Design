@@ -334,7 +334,7 @@ fieldset.box { margin: 0; }
 .pager button[aria-current="true"] { background: var(--c-primary); border-color: var(--c-primary); color: #fff; }
 .pager button:disabled { opacity: .35; cursor: default; }
 
-.video { aspect-ratio: 16 / 9; max-width: 720px; margin-inline: auto; }
+.video { display: block; width: 100%; aspect-ratio: 16 / 9; max-width: 720px; margin-inline: auto; border: 0; }
 #similar .card img { aspect-ratio: 1; }
 
 /* =========================================================

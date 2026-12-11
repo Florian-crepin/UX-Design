@@ -111,7 +111,7 @@
           <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
         </summary>
         <div class="accordion-body">
-          <div class="ph video"><span>▶ Vidéo explicative</span></div>
+          <div class="ph video" id="video"><span>▶ Vidéo explicative</span></div>
         </div>
       </details>
     </section>
@@ -167,6 +167,13 @@
     $("pf-duration").textContent = P.duration;
     $("pf-level").textContent = P.level;
     $("pf-tags").innerHTML = P.tags.map(t => `<span class="chip">${t}</span>`).join("");
+
+    /* ---- Vidéo YouTube si le jeu en a une ---- */
+    if (P.video) {
+      $("video").outerHTML = `<iframe class="video" src="https://www.youtube-nocookie.com/embed/${P.video}"
+        title="Vidéo explicative — ${P.name}" allowfullscreen loading="lazy"
+        allow="accelerometer; encrypted-media; gyroscope; picture-in-picture"></iframe>`;
+    }
 
     /* ---- Note moyenne ---- */
     const avg = REVIEWS.reduce((s, r) => s + r.note, 0) / REVIEWS.length;
