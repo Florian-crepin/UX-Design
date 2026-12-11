@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Catégorie — Croc Jeux</title>
+  <link rel="icon" href="img/logos/croc-jeux.jpg">
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/products.js"></script>
+  <script src="js/main.js"></script>
+</head>
+<body>
+
+  <header id="site-header"></header>
+
+  <main class="container">
+    <div class="cat-head">
+      <nav class="breadcrumb" aria-label="Fil d'Ariane"><a href="index.html">Accueil</a> › <span aria-current="page" id="crumb"></span></nav>
+      <h1 id="title"></h1>
+    </div>
+
+    <div class="grid" id="grid"></div>
+  </main>
+
+
+  <script>
+    const params = new URLSearchParams(location.search);
+    const query = (params.get("q") || "").trim();
+    const catLabel = [...new Set(PRODUCTS.flatMap(p => p.cats))]
+      .find(c => slugify(c) === params.get("cat"));
+
+    let list, title;
+    if (query) {
+      const q = slugify(query);
+      list = PRODUCTS.filter(p => slugify([p.name, p.desc, ...p.cats].join(" ")).includes(q));
+      title = `Résultats pour « ${query} »`;
+    } else if (catLabel) {
+      list = productsIn(catLabel);
+      title = catLabel;
+    } else {
+      list = [];
+      title = "Catégorie introuvable";
+    }
+
+    document.title = title + " — Croc Jeux";
+    document.getElementById("title").textContent = title;
+    document.getElementById("crumb").textContent = title;
+
+    document.getElementById("grid").innerHTML = list.length
+      ? list.map(p => `
+        <a class="card" href="article.html?id=${p.id}">
+          <img src="${p.img}" alt="${p.name}">
+          <div class="card-body">
+            <h3>${p.name}</h3>
+            <p>${p.players} joueurs · ${p.age} · ${p.duration}</p>
+            <p class="card-price">${formatPrice(p.price)}${p.stock ? "" : " · Épuisé"}</p>
+          </div>
+        </a>`).join("")
+      : `<p class="empty">Aucun produit ne correspond.</p>`;
+  </script>
+</body>
+</html>

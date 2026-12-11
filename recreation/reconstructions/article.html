@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Fiche produit — Croc Jeux</title>
+  <link rel="icon" href="img/logos/croc-jeux.jpg">
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/products.js"></script>
+  <script src="js/main.js"></script>
+</head>
+<body>
+
+  <header id="site-header"></header>
+
+  <main class="container">
+
+    <nav class="breadcrumb" aria-label="Fil d'Ariane">
+      <a href="index.html">Accueil</a> › <a id="crumb-cat" href="#"></a> › <span aria-current="page" id="crumb-name"></span>
+    </nav>
+
+    <!-- ============ PARTIE 1 : produit ============ -->
+    <section class="product">
+
+      <div class="gallery">
+        <div class="gallery-main" id="gallery-main"></div>
+        <div class="gallery-thumbs" id="gallery-thumbs">
+          <button aria-current="true" aria-label="Image 1"><img id="thumb-1" src="" alt=""></button>
+          <button aria-label="Image 2"><div class="ph"><span>Img 2</span></div></button>
+          <button aria-label="Image 3"><div class="ph"><span>Img 3</span></div></button>
+          <button aria-label="Image 4"><div class="ph"><span>Img 4</span></div></button>
+          <button aria-label="Image 5"><div class="ph"><span>Img 5</span></div></button>
+        </div>
+      </div>
+
+      <div class="product-info">
+        <h1 id="p-name"></h1>
+        <div class="rating-inline">
+          <span id="rating-stars"></span>
+          <strong id="rating-note"></strong>
+          <a href="#avis" id="rating-count"></a>
+        </div>
+        <div class="desc"><p id="p-desc"></p></div>
+        <div class="box profile">
+          <h2>Profil du joueur</h2>
+          <dl>
+            <dt>Joueurs</dt><dd id="pf-players"></dd>
+            <dt>Âge</dt><dd id="pf-age"></dd>
+            <dt>Durée</dt><dd id="pf-duration"></dd>
+            <dt>Niveau</dt><dd id="pf-level"></dd>
+          </dl>
+          <div class="profile-tags" id="pf-tags"></div>
+        </div>
+      </div>
+
+      <div class="buy-col">
+        <div class="box">
+          <p class="price" id="p-price"></p>
+          <p class="stock" id="p-stock"></p>
+          <div class="qty">
+            <label for="qty">Quantité</label>
+            <input id="qty" type="number" min="1" value="1">
+          </div>
+          <button class="btn btn--block" id="add-to-cart">Ajouter au panier</button>
+          <button class="btn btn--ghost btn--block" id="buy-now">Payer maintenant</button>
+        </div>
+
+        <fieldset class="box">
+          <legend class="visually-hidden">Mode de livraison</legend>
+          <h2>Mode de livraison</h2>
+          <label class="radio"><input type="radio" name="delivery" checked>
+            <span>À domicile<small>2 à 4 jours ouvrés</small></span></label>
+          <label class="radio"><input type="radio" name="delivery">
+            <span>Click &amp; collect<small>Gratuit, prêt en 2 h en magasin</small></span></label>
+          <label class="radio"><input type="radio" name="delivery">
+            <span>Point relais<small>3 à 5 jours ouvrés</small></span></label>
+        </fieldset>
+      </div>
+    </section>
+
+    <!-- ============ PARTIE 2 : menus déroulants ============ -->
+    <section class="accordions">
+
+      <details class="accordion" id="avis">
+        <summary>
+          Avis
+          <span class="summary-extra"><span id="sum-stars"></span><span id="sum-note"></span></span>
+          <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+        </summary>
+        <div class="accordion-body">
+          <div data-list></div>
+          <div class="pager"></div>
+        </div>
+      </details>
+
+      <details class="accordion" id="faq">
+        <summary>
+          FAQ
+          <span class="summary-extra" id="sum-faq"></span>
+          <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+        </summary>
+        <div class="accordion-body">
+          <div data-list></div>
+          <div class="pager"></div>
+        </div>
+      </details>
+
+      <details class="accordion">
+        <summary>
+          Vidéo explicative
+          <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+        </summary>
+        <div class="accordion-body">
+          <div class="ph video"><span>▶ Vidéo explicative</span></div>
+        </div>
+      </details>
+    </section>
+
+    <!-- ============ Articles similaires ============ -->
+    <section class="section">
+      <h2 class="section-title">Articles similaires</h2>
+      <div class="carousel carousel--4">
+        <button class="carousel-arrow carousel-arrow--prev" aria-label="Articles précédents">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>
+        </button>
+        <div class="carousel-track" id="similar"></div>
+        <button class="carousel-arrow carousel-arrow--next" aria-label="Articles suivants">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg>
+        </button>
+      </div>
+    </section>
+
+  </main>
+
+
+  <script>
+    /* Avis et FAQ de démo, communs à tous les jeux */
+    const REVIEWS = [
+      { note: 5, title: "Parfait en soirée", who: "Camille", date: "02/12/2026", text: "Super ambiance, on y rejoue chaque semaine." },
+      { note: 4, title: "Très bon jeu", who: "Hugo", date: "28/11/2026", text: "Un peu de mal avec les règles au début, la vidéo aide beaucoup." },
+      { note: 5, title: "Adopté en famille", who: "Inès", date: "20/11/2026", text: "Tout le monde accroche, petits comme grands." },
+      { note: 3, title: "Bien mais long à installer", who: "Marc", date: "14/11/2026", text: "Le matériel est beau mais la mise en place prend du temps." },
+      { note: 5, title: "Coup de cœur", who: "Léa", date: "03/11/2026", text: "Conseillé en magasin, aucun regret." },
+    ];
+    const FAQ = [
+      { q: "Peut-on le tester en magasin ?", a: "Oui, une boîte de démonstration est disponible sur nos tables de jeu." },
+      { q: "Les règles sont-elles en français ?", a: "Oui, la boîte contient les règles en français." },
+      { q: "Peut-on le retirer en magasin ?", a: "Oui, choisissez Click & collect : il est prêt en 2 h." },
+    ];
+
+    const P = findProduct(new URLSearchParams(location.search).get("id")) || PRODUCTS[0];
+    const $ = id => document.getElementById(id);
+
+    /* ---- Produit ---- */
+    document.title = P.name + " — Croc Jeux";
+    $("p-name").textContent = P.name;
+    $("crumb-name").textContent = P.name;
+    $("crumb-cat").textContent = P.cats[0];
+    $("crumb-cat").href = "categorie.html?cat=" + slugify(P.cats[0]);
+    $("gallery-main").innerHTML = `<img src="${P.img}" alt="${P.name}">`;
+    $("thumb-1").src = P.img;
+    $("p-price").textContent = formatPrice(P.price);
+    $("p-stock").textContent = P.stock ? "● En stock en magasin et en ligne" : "● Épuisé";
+    $("p-desc").textContent = P.desc;
+    $("pf-players").textContent = P.players;
+    $("pf-age").textContent = P.age;
+    $("pf-duration").textContent = P.duration;
+    $("pf-level").textContent = P.level;
+    $("pf-tags").innerHTML = P.tags.map(t => `<span class="chip">${t}</span>`).join("");
+
+    /* ---- Note moyenne ---- */
+    const avg = REVIEWS.reduce((s, r) => s + r.note, 0) / REVIEWS.length;
+    const noteTxt = avg.toFixed(1).replace(".", ",") + "/5";
+    $("rating-stars").innerHTML = $("sum-stars").innerHTML = stars(avg);
+    $("rating-note").textContent = noteTxt;
+    $("rating-count").textContent = `(${REVIEWS.length} avis)`;
+    $("rating-count").addEventListener("click", () => ($("avis").open = true));
+    $("sum-note").textContent = `${noteTxt} · ${REVIEWS.length} avis`;
+    $("sum-faq").textContent = `${FAQ.length} questions`;
+
+    /* ---- Avis et FAQ, 2 par page comme sur le croquis ---- */
+    paginate($("avis"), REVIEWS, 2, r => `
+      <article class="review">
+        ${stars(r.note)}
+        <h3>${r.title}</h3>
+        <div class="who">${r.who} · ${r.date}</div>
+        <p>${r.text}</p>
+      </article>`);
+    paginate($("faq"), FAQ, 2, f => `<div class="faq-item"><h3>${f.q}</h3><p>${f.a}</p></div>`);
+
+    /* ---- Galerie : clic sur une miniature = grande image ---- */
+    const thumbs = document.querySelectorAll("#gallery-thumbs button");
+    thumbs.forEach(b => b.addEventListener("click", () => {
+      thumbs.forEach(x => x.removeAttribute("aria-current"));
+      b.setAttribute("aria-current", "true");
+      $("gallery-main").innerHTML = b.innerHTML;
+    }));
+
+    /* ---- Panier ---- */
+    const item = { id: P.id, name: P.name, price: P.price, img: P.img };
+    const qty = () => Math.max(1, parseInt($("qty").value, 10) || 1);
+    $("add-to-cart").addEventListener("click", () => {
+      Cart.add(item, qty());
+      $("add-to-cart").textContent = "✓ Ajouté au panier";
+      setTimeout(() => ($("add-to-cart").textContent = "Ajouter au panier"), 1500);
+    });
+    $("buy-now").addEventListener("click", () => {
+      Cart.add(item, qty());
+      alert("Maquette : ici on irait vers la page de paiement.");
+    });
+
+    /* ---- Articles similaires : même catégorie ---- */
+    $("similar").innerHTML = PRODUCTS
+      .filter(x => x.id !== P.id && x.cats.some(c => P.cats.includes(c)))
+      .map(x => `
+        <a class="card" href="article.html?id=${x.id}">
+          <img src="${x.img}" alt="${x.name}">
+          <div class="card-body"><h3>${x.name}</h3><p class="card-price">${formatPrice(x.price)}</p></div>
+        </a>`).join("");
+  </script>
+</body>
+</html>

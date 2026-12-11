@@ -1,0 +1,6 @@
+# Vidéos lourdes
+*.mp4
+
+# Système / éditeur
+.DS_Store
+.vscode/
